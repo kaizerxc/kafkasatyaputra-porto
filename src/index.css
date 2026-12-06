@@ -1,0 +1,211 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --ocean-abyss: #020B16;
+    --ocean-trench: #061626;
+    --ocean-primary: #0878C9;
+    --ocean-cyan: #21D4E5;
+    --ocean-turquoise: #36E0C2;
+    --text-light: #EAF8FF;
+    --text-muted: #8CA8B9;
+    color-scheme: dark;
+  }
+
+  html {
+    background-color: #020B16;
+    color: #EAF8FF;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: #020B16;
+    color: #EAF8FF;
+    line-height: 1.6;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+  }
+
+  .font-mono-tech {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+}
+
+/* Visually hidden utility that reveals on focus (skip links) */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Accessible high-contrast focus indicator */
+:where(a:any-link, button, input, textarea, [tabindex]):focus-visible {
+  outline: 2px solid #21D4E5;
+  outline-offset: 3px;
+}
+
+/* Native <dialog> modal scroll containment & backdrop styling */
+dialog:modal {
+  overscroll-behavior: contain;
+  margin: auto;
+  border: none;
+  padding: 0;
+  background: transparent;
+  color: #EAF8FF;
+  max-width: min(92vw, 56rem);
+  max-height: 90dvh;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: rgba(2, 11, 22, 0.82);
+  backdrop-filter: blur(10px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog[open] {
+    animation: ocean-dialog-in 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+
+@keyframes ocean-dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Form control typography & tap targets (prevents iOS zoom, ensures 48px min height) */
+.ocean-input {
+  font: inherit;
+  font-size: max(1rem, 1em);
+  min-height: 48px;
+}
+
+/* Custom subtle underwater scrollbar */
+::-webkit-scrollbar {
+  width: 9px;
+}
+::-webkit-scrollbar-track {
+  background: #020B16;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #0878C9, #21D4E5);
+  border-radius: 9999px;
+  border: 2px solid #020B16;
+}
+
+/* Underwater caustic shimmer & bubble keyframes (only active when motion allowed & not paused) */
+@keyframes caustic-drift {
+  0%, 100% {
+    transform: translate3d(-4%, -2%, 0) rotate(-6deg) scale(1);
+    opacity: 0.28;
+  }
+  50% {
+    transform: translate3d(4%, 3%, 0) rotate(-2deg) scale(1.06);
+    opacity: 0.42;
+  }
+}
+
+@keyframes bubble-rise {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.85);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.55;
+  }
+  85% {
+    opacity: 0.35;
+  }
+  100% {
+    transform: translate3d(var(--bubble-drift, 18px), -105vh, 0) scale(1.1);
+    opacity: 0;
+  }
+}
+
+@keyframes fish-swim-right {
+  0% {
+    transform: translate3d(-15vw, 0, 0);
+  }
+  50% {
+    transform: translate3d(55vw, -14px, 0);
+  }
+  100% {
+    transform: translate3d(118vw, 6px, 0);
+  }
+}
+
+@keyframes fish-swim-left {
+  0% {
+    transform: translate3d(118vw, 0, 0) scaleX(-1);
+  }
+  50% {
+    transform: translate3d(45vw, 14px, 0) scaleX(-1);
+  }
+  100% {
+    transform: translate3d(-18vw, -6px, 0) scaleX(-1);
+  }
+}
+
+.ocean-caustic-anim {
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .motion-active .ocean-caustic-anim {
+    animation: caustic-drift 18s ease-in-out infinite;
+  }
+  .motion-active .ocean-bubble-anim {
+    animation: bubble-rise var(--bubble-duration, 16s) linear var(--bubble-delay, 0s) infinite;
+  }
+  .motion-active .ocean-fish-right {
+    animation: fish-swim-right var(--fish-duration, 38s) linear var(--fish-delay, 0s) infinite;
+  }
+  .motion-active .ocean-fish-left {
+    animation: fish-swim-left var(--fish-duration, 44s) linear var(--fish-delay, 0s) infinite;
+  }
+}
+
+/* Deep-blue glass panel utility */
+.ocean-glass {
+  background: linear-gradient(145deg, rgba(6, 22, 38, 0.78), rgba(2, 11, 22, 0.88));
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(33, 212, 229, 0.16);
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(234, 248, 255, 0.08);
+}
+
+.ocean-glass-hover {
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.ocean-glass-hover:hover {
+  border-color: rgba(33, 212, 229, 0.42);
+  box-shadow:
+    0 24px 60px rgba(8, 120, 201, 0.22),
+    0 0 28px rgba(33, 212, 229, 0.12),
+    inset 0 1px 0 rgba(234, 248, 255, 0.14);
+}
